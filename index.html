@@ -1,0 +1,43 @@
+<div class="admin-panel">
+  <b>🔐 Admin:</b>
+  <input type="password" id="pwInput" placeholder="Password admin" onkeydown="if(event.key==='Enter')loginAdmin()">
+  <button style="padding:10px 18px;font-size:.9rem" onclick="loginAdmin()">Masuk</button>
+  <button id="btnLogout" style="padding:10px 18px;font-size:.9rem;background:#dc2626;display:none" onclick="logoutAdmin()">Keluar</button>
+</div>
+
+<div class="stats">
+  <div class="stat-card"><h2 id="stTotal">0</h2><p>Total Pengajuan</p></div>
+  <div class="stat-card"><h2 id="stApproved">0</h2><p>Disetujui</p></div>
+  <div class="stat-card"><h2 id="stPending">0</h2><p>Menunggu</p></div>
+  <div class="stat-card"><h2 class="total" id="stBudget">Rp 0</h2><p>Total Anggaran Disetujui</p></div>
+</div>
+
+<section>
+  <h2>📋 Daftar Proposal & Transparansi Anggaran</h2>
+  <div class="filter-bar">
+    <select id="filterDivisi" onchange="render()">
+      <option value="">🔍 Semua Divisi</option>
+      <option>PSDM</option><option>HUBLU</option><option>ADKESMA</option>
+      <option>MIKAT</option><option>DESA MITRA</option><option>PERSONALIA</option>
+      <option>MEDKOMINFO</option><option>KASTRAT</option><option>RISTEK</option>
+      <option>KEKELUARGAAN DAN SPIRITUAL</option><option>KEWIRAUSAHAAN</option><option>AKSI SOSIAL</option>
+    </select>
+    <select id="filterStatus" onchange="render()">
+      <option value="">🔍 Semua Status</option>
+      <option>Menunggu</option><option>Disetujui</option><option>Ditolak</option>
+    </select>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Divisi</th><th>Program Kerja</th><th>Tanggal</th>
+        <th>Kebutuhan</th><th>Anggaran</th><th>Status</th><th id="thAksi">Aksi</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="emptyMsg">Belum ada proposal yang diajukan.</div>
+  </div>
+  <div class="actions">
+    <button class="btn-export" onclick="exportCSV()">📥 Ekspor ke Excel/CSV</button>
+  </div>
+</section>
